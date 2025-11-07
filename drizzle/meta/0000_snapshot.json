@@ -1,0 +1,238 @@
+{
+  "id": "59870d07-71bf-4363-9189-c88a6f534805",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.demographic_data": {
+      "name": "demographic_data",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "timestamp": {
+          "name": "timestamp",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone_number": {
+          "name": "phone_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_name": {
+          "name": "first_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_name": {
+          "name": "last_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_of_birth": {
+          "name": "date_of_birth",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gender": {
+          "name": "gender",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.vital_data": {
+      "name": "vital_data",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "vital_data_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "Time": {
+          "name": "Time",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Dia": {
+          "name": "Dia",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Mean": {
+          "name": "Mean",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Sys": {
+          "name": "Sys",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "HR": {
+          "name": "HR",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "PVCs": {
+          "name": "PVCs",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ST_I": {
+          "name": "ST_I",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QT": {
+          "name": "QT",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QTc": {
+          "name": "QTc",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QTc_alt": {
+          "name": "QTc_alt",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QT_HR": {
+          "name": "QT_HR",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "RR": {
+          "name": "RR",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "T1": {
+          "name": "T1",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "T2": {
+          "name": "T2",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "TD": {
+          "name": "TD",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "SpO2": {
+          "name": "SpO2",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "PR": {
+          "name": "PR",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "PI": {
+          "name": "PI",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "PR_2": {
+          "name": "PR_2",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "RR_2": {
+          "name": "RR_2",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
