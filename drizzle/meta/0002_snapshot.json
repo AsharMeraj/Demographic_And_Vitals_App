@@ -1,0 +1,224 @@
+{
+  "id": "5d93cfbd-68e5-47ce-8966-463a4c35d0ff",
+  "prevId": "b6c53b87-c632-4a2d-abe6-014b4fd9d548",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.demographic_data": {
+      "name": "demographic_data",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "Timestamp": {
+          "name": "Timestamp",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "Phone Number": {
+          "name": "Phone Number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "First Name": {
+          "name": "First Name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Last Name": {
+          "name": "Last Name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Date of birth": {
+          "name": "Date of birth",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Gender": {
+          "name": "Gender",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.vital_data": {
+      "name": "vital_data",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "vital_data_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "Timestamp": {
+          "name": "Timestamp",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Diastolic": {
+          "name": "Diastolic",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Mean": {
+          "name": "Mean",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Systolic": {
+          "name": "Systolic",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Heart Rate": {
+          "name": "Heart Rate",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Oxygen": {
+          "name": "Oxygen",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Pulse Rate": {
+          "name": "Pulse Rate",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Respiratatory Rate": {
+          "name": "Respiratatory Rate",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Temperature": {
+          "name": "Temperature",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "PVCs": {
+          "name": "PVCs",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ST_I": {
+          "name": "ST_I",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QT": {
+          "name": "QT",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QTc": {
+          "name": "QTc",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QTc_alt": {
+          "name": "QTc_alt",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QT_HR": {
+          "name": "QT_HR",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Temperature 2": {
+          "name": "Temperature 2",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Temperature Difference": {
+          "name": "Temperature Difference",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Purfusion Index": {
+          "name": "Purfusion Index",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Pulse Rate 2": {
+          "name": "Pulse Rate 2",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Respiratory Rate 2": {
+          "name": "Respiratory Rate 2",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

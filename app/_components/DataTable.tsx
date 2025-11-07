@@ -2,37 +2,19 @@
 
 import React from "react";
 
-type DataTableProps = {
-  data: Record<string, string | number>[]; // Actual row data
-  loading: boolean;
+type DataTableProps<T> = {
+  data: T[];
   title?: string;
-  onRowClick?: (row: Record<string, string | number>) => void;
-  selectedRowId?: string | number | null; // _uniqueKey from parent
+  onRowClick?: (row: T) => void;
+  selectedRowId?: string | number | null;
 };
 
-export default function DataTable({
+export default function DataTable<T extends Record<string, any>>({
   data,
-  loading,
   title,
   onRowClick,
   selectedRowId,
-}: DataTableProps) {
-  const allKeys = new Set<string>();
-  data.forEach((row) => {
-    Object.keys(row).forEach((key) => allKeys.add(key));
-  });
-
-  // Exclude internal columns like _uniqueKey
-  const headers = Array.from(allKeys).filter((key) => key !== "_uniqueKey");
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64 text-gray-500">
-        Loading {title || "data"}...
-      </div>
-    );
-  }
-
+}: DataTableProps<T>) {
   if (!data.length) {
     return (
       <div className="flex items-center justify-center h-64 text-gray-500">
@@ -41,9 +23,12 @@ export default function DataTable({
     );
   }
 
+  // Dynamically generate headers from first row
+  const headers = Object.keys(data[0]);
+
   return (
     <div className="overflow-x-auto max-h-[70vh] rounded-xl">
-      <table className="min-w-full text-sm text-gray-800">
+      <table className="min-w-full text-sm text-gray-800 border border-gray-200">
         <thead>
           <tr>
             {headers.map((header) => (
@@ -58,24 +43,24 @@ export default function DataTable({
         </thead>
         <tbody>
           {data.map((row, idx) => {
-            // ✅ Match by _uniqueKey instead of Id
-            const rowUniqueKey =
-              (row as any)._uniqueKey || `${row.Id}-${idx}`;
+            // Use PhoneNumber, Id, or Timestamp as unique identifier for selection
+            const rowId =
+              (row as any).PhoneNumber ?? (row as any).Id ?? (row as any).Timestamp ?? idx;
 
             const isSelected =
-              selectedRowId &&
-              String(selectedRowId).trim() === String(rowUniqueKey).trim();
+              selectedRowId != null && String(rowId) === String(selectedRowId);
 
             return (
               <tr
-                key={rowUniqueKey}
+                key={idx}
                 onClick={() => onRowClick?.(row)}
-                className={`cursor-pointer transition-colors ${isSelected
-                  ? "bg-blue-500 text-white"
-                  : idx % 2 === 0
+                className={`cursor-pointer ${
+                  isSelected
+                    ? "bg-blue-100 hover:bg-blue-200"
+                    : idx % 2 === 0
                     ? "bg-white hover:bg-blue-50"
                     : "bg-gray-50 hover:bg-blue-50"
-                  }`}
+                } transition-colors`}
               >
                 {headers.map((header) => (
                   <td

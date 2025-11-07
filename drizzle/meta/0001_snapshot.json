@@ -1,0 +1,175 @@
+{
+  "id": "b6c53b87-c632-4a2d-abe6-014b4fd9d548",
+  "prevId": "59870d07-71bf-4363-9189-c88a6f534805",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.vital_data": {
+      "name": "vital_data",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "vital_data_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "Time": {
+          "name": "Time",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Dia": {
+          "name": "Dia",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Mean": {
+          "name": "Mean",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "Sys": {
+          "name": "Sys",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "HR": {
+          "name": "HR",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "PVCs": {
+          "name": "PVCs",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ST_I": {
+          "name": "ST_I",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QT": {
+          "name": "QT",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QTc": {
+          "name": "QTc",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QTc_alt": {
+          "name": "QTc_alt",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "QT_HR": {
+          "name": "QT_HR",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "RR": {
+          "name": "RR",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "T1": {
+          "name": "T1",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "T2": {
+          "name": "T2",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "TD": {
+          "name": "TD",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "SpO2": {
+          "name": "SpO2",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "PR": {
+          "name": "PR",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "PI": {
+          "name": "PI",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "PR_2": {
+          "name": "PR_2",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "RR_2": {
+          "name": "RR_2",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

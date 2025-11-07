@@ -2,46 +2,18 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
-    const githubUrl =
-      "https://api.github.com/repos/AsharMeraj/csv-sync-test/contents/MRayDataExport.csv";
+    // Fetch all rows from the demographic_data table
+    const res = await fetch('https://backend-api-for-mindray-data.vercel.app/vitals')
+    const data = res.json()
 
-    // Fetch with authentication header
-    const res = await fetch(githubUrl, {
-      headers: {
-        Authorization: `token ${process.env.GITHUB_TOKEN}`, // <- your private token
-      },
-      cache: "no-store", // avoid caching
-    });
+    // Return the result as JSON
+    return NextResponse.json(data, { status: 200 });
 
-    if (!res.ok) {
-      return NextResponse.json(
-        { error: `GitHub API error: ${res.statusText}` },
-        { status: res.status }
-      );
-    }
-
-    const data = await res.json();
-
-    if (!data.content) {
-      return NextResponse.json(
-        { error: "CSV content not found" },
-        { status: 404 }
-      );
-    }
-
-    // Decode Base64 content
-    const csvText = Buffer.from(data.content, "base64").toString("utf-8");
-
-    // Return CSV publicly (safe — token not exposed)
-    return new NextResponse(csvText, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/csv",
-        "Cache-Control": "no-store",
-      },
-    });
   } catch (err) {
-    console.error("Error fetching CSV:", err);
-    return NextResponse.json({ error: "Failed to fetch CSV" }, { status: 500 });
+    console.error("❌ Error fetching demographic data:", err);
+    return NextResponse.json(
+      { error: "Failed to fetch demographic data" },
+      { status: 500 }
+    );
   }
 }
